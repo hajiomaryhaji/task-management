@@ -13,10 +13,7 @@
             onchange="this.form.submit()"
             class="w-full sm:max-w-md border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
         >
-
-            <option value="">Choose a project</option>
-
-            @foreach ($projects as $project)
+            @forelse ($projects as $project)
 
                 <option
                     value="{{ $project->id }}"
@@ -24,8 +21,9 @@
                 >
                     {{ $project->name }}
                 </option>
-
-            @endforeach
+            @empty
+                <option value="">Choose a project</option>
+            @endforelse
 
         </select>
 

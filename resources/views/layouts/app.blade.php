@@ -15,7 +15,7 @@
         <!-- Styles / Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="bg-gray-100 min-h-screen">
+    <body class="bg-gray-100 min-h-screen flex flex-col">
 
     {{-- Navigation --}}
     <nav class="bg-white shadow-sm">
@@ -42,7 +42,7 @@
     </nav>
 
     {{-- Main Content --}}
-    <main class="max-w-7xl mx-auto px-4 py-8">
+    <main class="max-w-7xl w-full mx-auto px-4 py-8 flex-1">
 
         {{-- Success Message --}}
         @if (session('success'))

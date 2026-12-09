@@ -15,18 +15,16 @@ class TaskController extends Controller
     {
         $projects = Project::orderBy('name')->get();
 
-        $selectedProject = null;
-        $tasks = collect();
+        // Use the requested project or default to the first project.
+        $projectId = $request->integer('project_id') ?: $projects->first()?->id;
 
-        if ($request->filled('project_id')) {
-            $selectedProject = Project::findOrFail(
-                $request->integer('project_id')
-            );
+        $selectedProject = $projectId
+            ? Project::findOrFail($projectId)
+            : null;
 
-            $tasks = $selectedProject->tasks()
-                ->orderBy('priority')
-                ->get();
-        }
+        $tasks = $selectedProject
+            ? $selectedProject->tasks()->orderBy('priority')->get()
+            : collect();
 
         return view('tasks.index', compact(
             'projects',
@@ -70,7 +68,7 @@ class TaskController extends Controller
     // Delete task
     public function destroy(Task $task)
     {
-        $project = $task->project();
+        $project = $task->project;
 
         DB::transaction(function () use ($task, $project) {
             $task->delete();
